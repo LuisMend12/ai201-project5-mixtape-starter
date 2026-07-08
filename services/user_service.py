@@ -32,12 +32,7 @@ def update_streak(user_id):
         # Already counted today — no change.
         return user.streak
 
-    # ── BUG #1 ──────────────────────────────────────────────────────────────
-    # Intended to handle week boundaries; incorrectly resets on every Sunday.
-    if today.weekday() == 6:          # 6 == Sunday in weekday()
-        user.streak = 1
-    # ────────────────────────────────────────────────────────────────────────
-    elif diff == 1:
+    if diff == 1:
         user.streak += 1
     else:
         user.streak = 1
