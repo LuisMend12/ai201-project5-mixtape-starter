@@ -60,11 +60,7 @@ def rate_song(user_id, song_id, rating):
     song.rating = rating
     db.session.commit()
 
-    # ── BUG #4 ──────────────────────────────────────────────────────────────
-    # notification_service.notify_song_rated() is never called here.
-    # The working playlist-add path in playlist_service.py calls its
-    # notification counterpart immediately after db.session.commit().
-    # ────────────────────────────────────────────────────────────────────────
+    notification_service.notify_song_rated(song_id, user_id, rating)
 
     return {"rated": True, "song_id": song_id, "rating": rating}
 
