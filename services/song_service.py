@@ -16,23 +16,19 @@ def search_songs(query):
     The fix is to drop the join (playlist membership is irrelevant for search)
     and query Song directly with .distinct().
     """
-    # ── BUG #3 ──────────────────────────────────────────────────────────────
-    # Selecting (Song, PlaylistSong.playlist_id) produces one row per playlist
-    # membership — songs in multiple playlists are returned multiple times.
-    rows = (
-        db.session.query(Song, PlaylistSong.playlist_id)
-        .outerjoin(PlaylistSong, PlaylistSong.song_id == Song.id)
+    songs = (
+        Song.query
         .filter(
             db.or_(
                 Song.title.ilike(f"%{query}%"),
                 Song.artist.ilike(f"%{query}%"),
             )
         )
+        .distinct()
         .order_by(Song.title)
         .all()
     )
-    # ────────────────────────────────────────────────────────────────────────
-    return [_song_dict(song) for song, _ in rows]
+    return [_song_dict(song) for song in songs]
 
 
 def record_listen(user_id, song_id):
