@@ -16,9 +16,8 @@ def get_friends_listening_now(user_id):
     friend_rows = Friendship.query.filter_by(user_id=user_id).all()
     friend_ids = [r.friend_id for r in friend_rows]
 
-    # ── BUG #2 ──────────────────────────────────────────────────────────────
-    cutoff = datetime.utcnow() - timedelta(hours=24)   # wrong: rolling 24h
-    # ────────────────────────────────────────────────────────────────────────
+    today = date.today()
+    cutoff = datetime(today.year, today.month, today.day)  # midnight of today (UTC)
 
     results = []
     for fid in friend_ids:
