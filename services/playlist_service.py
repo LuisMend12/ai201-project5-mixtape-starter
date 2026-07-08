@@ -28,7 +28,7 @@ def get_playlist_songs(playlist_id):
     rows = (
         db.session.query(PlaylistSong)
         .filter_by(playlist_id=playlist_id)
-        .filter(PlaylistSong.position < total)   # BUG: should be <=
+        .filter(PlaylistSong.position <= total)
         .order_by(PlaylistSong.position)
         .all()
     )
